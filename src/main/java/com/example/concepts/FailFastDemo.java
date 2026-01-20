@@ -2,7 +2,9 @@ package com.example.concepts;
 
 import java.util.HashMap;   
 import java.util.Iterator;   
-import java.util.Map;   
+import java.util.Map;
+import java.util.Set;
+
 public class FailFastDemo {  
     public static void main(String[] args)   
     {   
@@ -10,13 +12,14 @@ public class FailFastDemo {
         empName.put("Sam Hanks", "New york");   
         empName.put("Will Smith", "LA");   
         empName.put("Scarlett", "Chicago");   
-        Iterator iterator = empName.keySet().iterator();   
+        Iterator iterator = empName.keySet().iterator();
+
         while (iterator.hasNext()) {   
-            System.out.println(empName.get(iterator.next()));   
+            empName.get(iterator.next());
             // adding an element to Map   
             // exception will be thrown on next call   
             // of next() method.   
-            empName.put("Istanbul", "Turkey");   
+            empName.put("Istanbul", "Turkey");
         }   
     }   
 }   

@@ -4,16 +4,16 @@ public class OverloadingConcept {
 
 	public static void main(String[] args) {
 		OverloadingConcept m = new OverloadingConcept();
-		System.out.println(m.get("Hello"));
+//		System.out.println(m.get("Hello"));
 		System.out.println(m.get(null));
 	}
 
-	public String get(String s) {
+	public String get(String[] s) {
 		return "String";
 
 	}
 
-	public String get(Object o) {
+	public String get(Object[] o) {
 		return "Object";
 	}
 }

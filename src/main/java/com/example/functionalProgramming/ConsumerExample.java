@@ -19,5 +19,6 @@ public class ConsumerExample {
 		Consumer<Employee> printEmployees = employee -> System.out.println(employee);
 		
 		employees.forEach(printEmployees);
+		Consumer<Employee> employeeConsumer = System.out::println;
 	}
 }

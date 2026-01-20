@@ -26,7 +26,7 @@ public class RemoveWhitSpace {
 		System.out.println("second way : "+removeWhiteSpace);
 		
 		String newStr = "";
-		String[] split = str.split("\s");
+		String[] split = str.split("\\s");
 		for (String string2 : split) {
 			newStr+=string2;
 		}

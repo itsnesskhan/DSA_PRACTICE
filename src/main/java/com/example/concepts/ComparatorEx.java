@@ -18,17 +18,17 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-class Employee implements Comparable<Employee> {
+class Employee {
 
 	private Integer eid;
 	private String name;
 	private Double salary;
 	private String department;
 
-	@Override
-	public int compareTo(Employee o) {
-		return this.eid - o.eid;
-	}
+//	@Override
+//	public int compareTo(Employee o) {
+//		return this.eid - o.eid;
+//	}
 
 }
 
@@ -56,7 +56,7 @@ public class ComparatorEx {
 		System.out.println("##################################################################");
 		System.out.println();
 		
-		Collections.sort(list);
+//		Collections.sort(list);
 
 		System.out.println("after sorting");
 

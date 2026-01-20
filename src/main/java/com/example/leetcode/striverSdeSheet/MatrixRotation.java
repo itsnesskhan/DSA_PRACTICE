@@ -14,7 +14,7 @@ public class MatrixRotation {
             { 13, 14, 15, 16 }
         };
         
-//        printMatrix(matrix);
+        printMatrix(matrix);
 //        rotateElementsInMatrixClockwise(4, 4, matrix);
 //        System.out.println();
 //        printMatrix(matrix);

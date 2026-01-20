@@ -9,32 +9,36 @@ import lombok.Setter;
 class Product {
 	int element = 0;
 	private boolean producerChance = true;
-	
+
 	public synchronized void produce() throws InterruptedException {
-		if (!producerChance) {
+		if (!this.isProducerChance()) {
 			wait();
 		}
-		if (element == 0) {
+		int count = 0;
+		if (this.getElement() == 0) {
 			this.setElement(1);
-			System.out.println(Thread.currentThread().getName()+" produced "+element);
-			Thread.sleep(1000);
+			count++;
+			System.out.println(Thread.currentThread().getName() + " produced " + count);
 			producerChance = false;
 			notify();
 		}
 	}
-	
+
 	public synchronized void consume() throws InterruptedException {
-		if (producerChance) {
+		if (this.isProducerChance()) {
 			wait();
-		}
-		if (element==1) {
+		int count = 0;
+		if (this.getElement() == 1) {
 			this.setElement(0);
-			System.out.println(Thread.currentThread().getName()+" consumed "+element);
-			Thread.sleep(1000);
-			this.producerChance = true;
-			notify();
+			count++;
+			System.out.println(Thread.currentThread().getName() + " consumed " + count);
 		}
+
+		producerChance = true;
+		notify();
 	}
+
+}
 }
 
 @AllArgsConstructor
@@ -42,17 +46,16 @@ class Producer implements Runnable {
 
 	private Product product;
 
-	
-
 	@Override
 	public void run() {
+
 		for (int i = 0; i < 5; i++) {
 			try {
 				product.produce();
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
-			
+
 		}
 	}
 
@@ -62,11 +65,10 @@ class Producer implements Runnable {
 class Consumer implements Runnable {
 
 	private Product product;
-	
-	
-	
 
-	@Override public void run() {
+	@Override
+	public void run() {
+
 		for (int i = 0; i < 5; i++) {
 			try {
 				product.consume();
@@ -84,12 +86,12 @@ public class ProducerConsumerExample {
 		Product product = new Product();
 		Producer producer = new Producer(product);
 		Consumer consumer = new Consumer(product);
-		
+
 		Thread thread = new Thread(producer);
 		thread.setName("Producer");
 		Thread thread2 = new Thread(consumer);
 		thread2.setName("Consumer");
-		
+
 		thread.start();
 		thread2.start();
 	}

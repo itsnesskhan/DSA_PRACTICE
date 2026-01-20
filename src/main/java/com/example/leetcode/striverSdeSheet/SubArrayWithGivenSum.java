@@ -87,12 +87,12 @@ public class SubArrayWithGivenSum {
 				minLength = Math.min(minLength, end-start+1);
 			}
 			if (map.containsKey(sum - current)) {
-				start = map.get(sum - current);
+				start = map.get(sum - current)+1;
 				end = i;
 				System.out.println("start : "+start+"  end : "+end);
 				minLength = Math.min(minLength, end-start+1);
 			}
-			map.put(current, 1);
+			map.put(current, i);
 		}
 
 		return minLength;
@@ -102,9 +102,9 @@ public class SubArrayWithGivenSum {
 		int[] arr = { 5, 3, 8, 3, 10 };
 		ArrayList<Integer> list = new ArrayList<>(Arrays.stream(arr).boxed().toList());
 		int x = 8;
-		System.out.println(subarraysWithGivenSum(list, x));
-		subarraysWithGivenSumWithIndex(list, x);
-		System.out.println("Max Subarray Length : "+subarraysWithGivenSumWithMaxSubaArray(list, x));
-		System.out.println("Min Subarray Length : "+subarraysWithGivenSumWithMinSubaArray(list, x));
+		System.out.println(subarraysWithGivenSum(list, 11));
+//		subarraysWithGivenSumWithIndex(list, x);
+//		System.out.println("Max Subarray Length : "+subarraysWithGivenSumWithMaxSubaArray(list, x));
+//		System.out.println("Min Subarray Length : "+subarraysWithGivenSumWithMinSubaArray(list, x));
 	}
 }

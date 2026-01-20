@@ -27,6 +27,11 @@ public class CountChar {
 		String string = "NASSER KHAN";
 		HashMap<Character,Integer> countOcurrence = countOcurrence(string);
 		System.out.println(countOcurrence);
+		HashMap<Character, Integer> map = new HashMap<>();
+		for (char character : string.toCharArray()){
+			map.put(character, map.getOrDefault(character, 0)+1);
+		}
+		System.out.println(map);
 		 
 		ArrayList<Object> list = new ArrayList<>(List.of("Nasser", "Mohit","Rohit","Mohit","Mohit","Rohit"));
 		Map<Object,Long> collect = list.stream().collect(Collectors.groupingBy(emp-> emp, Collectors.counting()));

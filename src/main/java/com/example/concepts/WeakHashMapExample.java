@@ -1,8 +1,6 @@
 package com.example.concepts;
 
-import java.util.Map;
-import java.util.Set;
-import java.util.WeakHashMap;
+import java.util.*;
 
 import lombok.ToString;
 
@@ -18,7 +16,7 @@ public class WeakHashMapExample {
 	    }
 
 	public static void main(String[] args) throws InterruptedException {
-		WeakHashMap<Key, String> weakHashMap = new WeakHashMap<>();   
+		WeakHashMap<Key, String> weakHashMap = new WeakHashMap<>();
 		Key key1 = new Key("key1");
 		Key key2 = new Key("key2");
 		

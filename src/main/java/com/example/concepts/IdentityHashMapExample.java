@@ -10,11 +10,15 @@ public class IdentityHashMapExample {
 		String key1 = "Nasser";
 		String key2 = new String("Nasser");
 		String key3 = new String("Nasser");
+		String key4 = key1;
 
 		identityHashMap.put(key1, 101);
 		identityHashMap.put(key2, 102);
 		identityHashMap.put(key3, 103);
-		
+		identityHashMap.put(key4, 104);
+
+		System.out.println(identityHashMap);
+
 		System.out.println("SIZE : "+identityHashMap.size());
 	}
 }

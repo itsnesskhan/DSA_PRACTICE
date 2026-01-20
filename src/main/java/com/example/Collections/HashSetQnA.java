@@ -3,7 +3,7 @@ package com.example.Collections;
 
 import java.util.HashSet;
 
-class Employee{
+class Employee implements  Comparable<Employee> {
 
     private int id;
     private String name;
@@ -27,6 +27,11 @@ class Employee{
                 "id=" + id +
                 ", name='" + name + '\'' +
                 '}';
+    }
+
+    @Override
+    public int compareTo(Employee o) {
+        return this.name.compareTo(o.name);
     }
 }
 public class HashSetQnA {
